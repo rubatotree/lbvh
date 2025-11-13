@@ -14,6 +14,7 @@
 #include <thrust/for_each.h>
 #include <thrust/transform.h>
 #include <thrust/reduce.h>
+#include <thrust/unique.h>
 #include <thrust/iterator/constant_iterator.h>
 #include <thrust/iterator/counting_iterator.h>
 #include <thrust/execution_policy.h>
@@ -320,7 +321,7 @@ class bvh
 
         const auto aabb_whole = thrust::reduce(
             aabbs_.begin() + num_internal_nodes, aabbs_.end(), default_aabb,
-            [] __device__ (const aabb_type& lhs, const aabb_type& rhs) {
+            [] __device__ (const aabb_type& lhs, const aabb_type& rhs) -> aabb_type {
                 return merge(lhs, rhs);
             });
 
